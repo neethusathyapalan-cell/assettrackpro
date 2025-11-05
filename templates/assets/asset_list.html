@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Assets</h2>
+<form method="get" action="{% url 'asset_search' %}">
+    <input name="q" placeholder="search by name, category, serial" value="{{ q }}">
+    <select name="status">
+        <option value="">All</option>
+        <option value="available" {% if status=='available' %}selected{% endif %}>Available</option>
+        <option value="assigned" {% if status=='assigned' %}selected{% endif %}>Assigned</option>
+        <option value="maintenance" {% if status=='maintenance' %}selected{% endif %}>Maintenance</option>
+    </select>
+    <button>Search</button>
+</form>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Serial</th>
+        <th>Status</th>
+        <th>Assigned
+            To</th>
+    </tr>
+    {% for asset in assets %}
+    <tr>
+        <td><a href="{% url 'asset_detail' asset.pk %}">{{ asset.name }}</a></td>
+        <td>{{ asset.category }}</td>
+        <td>{{ asset.serial_number }}</td>
+        <td>{{ asset.get_status_display }}</td>
+        <td>{% if asset.assigned_to %}{{ asset.assigned_to.get_full_name|
+            default:asset.assigned_to.username }}{% else %}-{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No assets found</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+<h2>Project Manager Dashboard</h2>
+
+<form method="get">
+  <input type="text" name="q" placeholder="Search assets..." value="{{ request.GET.q }}">
+  <button type="submit">Search</button>
+</form>
+
+<h3>All Assets</h3>
+<ul>
+  {% for asset in assets %}
+    <li>{{ asset.name }} ({{ asset.serial_number }}) - {{ asset.status }}
+      {% if asset.assigned_to %}
+        — Assigned to {{ asset.assigned_to.username }}
+      {% else %}
+        — Available
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>No assets found.</li>
+  {% endfor %}
+</ul>

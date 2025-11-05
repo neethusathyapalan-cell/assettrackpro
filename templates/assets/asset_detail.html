@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Asset: {{ asset.name }}</h2>
+<p>Category: {{ asset.category }}</p>
+<p>Serial: {{ asset.serial_number }}</p>
+<p>Status: {{ asset.get_status_display }}</p>
+<p>Assigned To: {{ asset.assigned_to }}</p>
+{% if user.employeeprofile.role == 'admin' %}
+<form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button>Update</button>
+</form>
+{% endif %}
+<h3>Service Requests</h3>
+<ul>
+    {% for r in asset.requests.all %}
+    <li>{{ r }} - {{ r.status }}</li>
+    {% empty %}<li>No requests</li>{% endfor %}
+</ul>
+{% endblock %}

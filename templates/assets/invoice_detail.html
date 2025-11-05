@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Invoice #{{ invoice.id }}</h2>
+<p>Amount: {{ invoice.amount }}</p>
+<p>File: <a href="{{ invoice.file.url }}">download</a></p>
+<p>Status: {{ invoice.get_status_display }}</p>
+<p>Submitted: {{ invoice.submitted_at }}</p>
+<form method="post">{% csrf_token %}
+    <label>Remark</label><br>
+    <textarea name="admin_remark">{{ invoice.admin_remark }}</textarea><br>
+    <button type="submit" name="action" value="approve">Approve</button>
+    <button type="submit" name="action" value="reject">Reject</button>
+</form>
+{% endblock %}
